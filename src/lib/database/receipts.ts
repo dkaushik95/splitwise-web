@@ -1,21 +1,7 @@
 import { getSupabase } from "@/lib/core/supabaseClient";
+import { Receipt, ReceiptInsert } from "@/lib/database";
 
-export type Receipt = {
-  id: string;
-  owner_id: string;
-  title: string | null;
-  vendor: string | null;
-  purchased_at: string | null;
-  currency: string | null;
-  image_path: string | null;
-  total: number | null;
-  public_view_token: string | null;
-  public_view_enabled: boolean | null;
-  created_at: string;
-  updated_at: string;
-};
-
-export async function createReceipt(ownerId: string, partial?: Partial<Receipt>) {
+export async function createReceipt(ownerId: string, partial?: ReceiptInsert) {
   const supabase = getSupabase();
   const { data, error } = await supabase
     .from("receipts")
